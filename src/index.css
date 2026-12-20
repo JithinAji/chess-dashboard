@@ -648,4 +648,18 @@ button:disabled {
   .game-actions {
     justify-content: flex-start;
   }
+
+  /* Fingers need bigger targets than a mouse cursor, so the replay controls
+     stretch across the card and each button clears the 44px touch size. */
+  .replay-buttons {
+    width: 100%;
+    gap: 0.5rem;
+  }
+
+  .replay-button {
+    flex: 1 1 0;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.4rem;
+    font-size: 1.15rem;
+  }
 }
