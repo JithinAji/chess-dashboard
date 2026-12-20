@@ -144,6 +144,13 @@ button:disabled {
   color: var(--theme-muted);
 }
 
+.profile-intro {
+  max-width: 62ch;
+  margin: 0.85rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
 .ratings-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

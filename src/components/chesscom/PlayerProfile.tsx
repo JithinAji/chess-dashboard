@@ -40,6 +40,10 @@ export function PlayerProfile() {
           </div>
         </div>
       )}
+      <p className="profile-intro">
+        Chess player and coach. Explore my Chess.com ratings and games with
+        game replays, or book a chess class with me online or around Trivandrum.
+      </p>
     </header>
   )
 }

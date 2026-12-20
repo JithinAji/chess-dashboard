@@ -9,6 +9,7 @@ The browser-based chess website, currently a deliberately featureless React + Ty
 - **Game archive** — One month of a player's Chess.com games, identified by year and month. _Avoid_: month bucket, history folder.
 - **Monthly games** — The games contained in a single game archive. _Avoid_: archive games, month history.
 - **Home player** — The single Chess.com account whose ratings and games the site shows. _Avoid_: current user, account owner, searched player.
+- **Intro** — The first-person description at the top of the dashboard that tells visitors the site is about chess and what it offers. _Avoid_: bio, tagline, hero copy, blurb.
 - **Time class** — One of the four Chess.com game categories tracked by the site: Rapid, Blitz, Bullet, and Daily. _Avoid_: game type, format, mode, category.
 - **Rating** — The home player's current Chess.com rating in one time class. _Avoid_: score, points, Elo, rating number.
 - **Unrated** — A time class in which the home player has no Chess.com rating. _Avoid_: no rating, empty, missing.
