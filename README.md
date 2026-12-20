@@ -1,6 +1,6 @@
 # Chess Website
 
-A deliberately featureless React + TypeScript boilerplate for the chess website, built with Vite.
+A personal Chess.com showcase built with React + TypeScript and Vite: it displays the home player's current ratings and monthly games, rendered entirely in-app.
 
 ## Getting started
 
