@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { PieceSymbol } from 'chess.js'
 import { boardFromFen, buildReplayPositions, type BoardSquare } from '../../lib/pgn'
 
@@ -37,12 +37,51 @@ function describeSquare(square: BoardSquare): string {
 export function GameReplay({ pgn, playerIsWhite }: GameReplayProps) {
   const positions = useMemo(() => buildReplayPositions(pgn), [pgn])
   const [ply, setPly] = useState(0)
+  const lastPly = positions ? positions.length - 1 : 0
+
+  useEffect(() => {
+    if (!positions) {
+      return
+    }
+
+    function handleKeyDown(event: globalThis.KeyboardEvent) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) {
+        return
+      }
+      const target = event.target
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT')
+      ) {
+        return
+      }
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        setPly((current) => Math.max(0, Math.min(lastPly, current - 1)))
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        setPly((current) => Math.min(lastPly, Math.max(0, current + 1)))
+      } else if (event.key === 'Home') {
+        event.preventDefault()
+        setPly(0)
+      } else if (event.key === 'End') {
+        event.preventDefault()
+        setPly(lastPly)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [positions, lastPly])
 
   if (!positions) {
     return <p className="state-message">No moves are available for this game.</p>
   }
 
-  const lastPly = positions.length - 1
   const currentPly = Math.min(ply, lastPly)
   const position = positions[currentPly]
   const squares = boardFromFen(position.fen)
@@ -53,24 +92,8 @@ export function GameReplay({ pgn, playerIsWhite }: GameReplayProps) {
       ? 'Starting position'
       : `${position.moveNumber}${position.color === 'w' ? '.' : '...'} ${position.san}`
 
-  function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === 'ArrowLeft') {
-      event.preventDefault()
-      setPly(Math.max(0, currentPly - 1))
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault()
-      setPly(Math.min(lastPly, currentPly + 1))
-    } else if (event.key === 'Home') {
-      event.preventDefault()
-      setPly(0)
-    } else if (event.key === 'End') {
-      event.preventDefault()
-      setPly(lastPly)
-    }
-  }
-
   return (
-    <div className="game-replay" onKeyDown={handleKeyDown}>
+    <div className="game-replay">
       <div
         className="chess-board"
         role="group"
