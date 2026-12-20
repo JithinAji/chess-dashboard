@@ -2,7 +2,7 @@ import { useMonthlyGames } from '../../hooks/chesscom'
 import { formatArchivePeriod, formatTimestamp } from '../../lib/format'
 import { getAccuracySummary, getGameSummary } from '../../lib/games'
 import { HOME_PLAYER_USERNAME } from '../../lib/homePlayer'
-import { handleBackToDashboardClick } from '../../lib/router'
+import { appHref, handleBackToDashboardClick } from '../../lib/router'
 import { GameReplay } from './GameReplay'
 
 interface AnalysisBoardPageProps {
@@ -23,7 +23,7 @@ export function AnalysisBoardPage({ year, month, gameUuid }: AnalysisBoardPagePr
     <main className="analysis-page">
       <a
         className="terminal-link analysis-back"
-        href="/"
+        href={appHref('/')}
         onClick={handleBackToDashboardClick}
       >
         ← Back to dashboard

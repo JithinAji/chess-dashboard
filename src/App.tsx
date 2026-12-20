@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnalysisBoardPage } from './components/chesscom/AnalysisBoardPage'
 import { ChessComDashboard } from './components/chesscom/ChessComDashboard'
-import { handleInternalLinkClick, parseRoute, usePathname } from './lib/router'
+import { appHref, handleInternalLinkClick, parseRoute, usePathname } from './lib/router'
 
 function App() {
   const pathname = usePathname()
@@ -40,7 +40,7 @@ function App() {
         <p>
           <a
             className="terminal-link"
-            href="/"
+            href={appHref('/')}
             onClick={(event) => handleInternalLinkClick(event, '/')}
           >
             ← Back to dashboard

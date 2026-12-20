@@ -2,7 +2,7 @@ import { useMonthlyGames } from '../../hooks/chesscom'
 import { formatArchivePeriod, formatTimestamp } from '../../lib/format'
 import { getGameSummary } from '../../lib/games'
 import { HOME_PLAYER_USERNAME } from '../../lib/homePlayer'
-import { analysisBoardPath, handleInternalLinkClick } from '../../lib/router'
+import { analysisBoardPath, appHref, handleInternalLinkClick } from '../../lib/router'
 
 interface MonthlyGamesProps {
   year: number | null
@@ -76,7 +76,7 @@ export function MonthlyGames({ year, month }: MonthlyGamesProps) {
                         {summary.outcome}
                       </span>
                       <a
-                        href={analysisHref}
+                        href={appHref(analysisHref)}
                         className="terminal-link game-analysis-link"
                         aria-label={`Open analysis board for game against ${summary.opponentName}`}
                         onClick={(event) =>

@@ -7,6 +7,11 @@ export type AppRoute =
   | { name: 'not-found' }
 
 const ROUTE_CHANGE_EVENT = 'chess-website:route-change'
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '')
+
+export function appHref(path: string): string {
+  return `${BASE_PATH}${path}`
+}
 
 function subscribeToRouteChange(onChange: () => void): () => void {
   window.addEventListener('popstate', onChange)
@@ -18,7 +23,11 @@ function subscribeToRouteChange(onChange: () => void): () => void {
 }
 
 function getPathname(): string {
-  return window.location.pathname
+  const { pathname } = window.location
+  if (BASE_PATH && pathname.startsWith(BASE_PATH)) {
+    return pathname.slice(BASE_PATH.length) || '/'
+  }
+  return pathname
 }
 
 export function usePathname(): string {
@@ -29,10 +38,11 @@ export function navigate(
   to: string,
   options: { replace?: boolean; state?: unknown } = {},
 ): void {
+  const href = appHref(to)
   if (options.replace) {
-    window.history.replaceState(options.state ?? null, '', to)
+    window.history.replaceState(options.state ?? null, '', href)
   } else {
-    window.history.pushState(options.state ?? null, '', to)
+    window.history.pushState(options.state ?? null, '', href)
   }
   window.dispatchEvent(new Event(ROUTE_CHANGE_EVENT))
 }
